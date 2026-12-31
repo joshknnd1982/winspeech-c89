@@ -174,3 +174,7 @@ LZSS-compressed form and decompressed by `wsp_load_voice()`.
 The embedded data is © 1995–1997 PC WholeWare. The shareware licence that came
 with it (README.TXT) allows use for evaluation only. Check that you have the
 rights you need before redistributing anything built from this library.
+
+## License
+
+The code is free software under the [MIT License](LICENSE). The voice data built into it comes from the original program and is not covered by that license; [NOTICE](NOTICE) says more.
