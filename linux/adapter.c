@@ -12,6 +12,7 @@ const int sdm_max_chunk = 1000;          /* the engine drops text past about 240
 const int sdm_gap_ms = 0;                /* its sentences bring their own pauses */
 const int sdm_cut_at_marks = 0;
 const char *const sdm_names = "";
+const int sdm_has_pitch = 1;
 static WsdHandle *h;
 
 const SdmVoice *sdm_voices(int *n)
