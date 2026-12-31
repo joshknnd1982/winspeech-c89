@@ -26,4 +26,4 @@ The add-on is built on Windows with `nvda\build_addon.bat` and both MinGW-w64 to
 
 ## Rights
 
-The embedded data is (c) 1995-1997 PC WholeWare, whose shareware licence allows evaluation use only. Check your rights before redistributing. This repository has no licence file.
+The embedded data is (c) 1995-1997 PC WholeWare, whose shareware licence allows evaluation use only. Check your rights before redistributing. The code is under the [MIT License](https://github.com/joshknnd1982/winspeech-c89/blob/main/LICENSE), which does not cover this data; [NOTICE](https://github.com/joshknnd1982/winspeech-c89/blob/main/NOTICE) says more.
