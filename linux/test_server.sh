@@ -11,6 +11,7 @@ mkdir -p "$HOME" "$XDG_RUNTIME_DIR" "$work/log"
 chmod 700 "$XDG_RUNTIME_DIR"
 trouble() {
   echo "PROBLEM: $1"
+  grep -i 'audio\|pulse\|plugin\|error\|fail' "$work/log/speech-dispatcher.log" | head -60 | cut -c1-300
   for f in "$work"/log/*; do echo "--- ${f##*/}"; tail -60 "$f" | cut -c1-300; done
   echo "--- sound server"; timeout 5 pactl list short 2>&1 | head -20; tail -20 "$work/pulse.log" 2>/dev/null
   ps -o pid,stat,wchan:20,args | head -30
