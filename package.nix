@@ -47,11 +47,14 @@ stdenv.mkDerivation {
     for f in say voice-setup; do
       substitute linux/$f.sh $out/bin/winspeech-$f \
         --subst-var-by shell ${stdenv.shell} --subst-var out \
-        --subst-var-by coreutils ${coreutils} --subst-var-by pipewire ${pipewire} \
+        --subst-var-by coreutils ${coreutils} \
         --subst-var-by module winspeech --subst-var-by command winspeech \
         --subst-var-by title "WinSpeech"
       chmod 755 $out/bin/winspeech-$f
     done
+    mkdir -p $out/share/applications
+    substitute linux/voice-setup.desktop $out/share/applications/winspeech-voice-setup.desktop \
+      --subst-var-by command winspeech --subst-var-by title "WinSpeech"
     runHook postInstall
   '';
 
