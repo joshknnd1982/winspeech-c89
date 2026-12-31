@@ -134,6 +134,25 @@ output" to match, so this library does something safe instead:
   the sentence type in the original's `Text2Buf` frame, so it is always 0. The
   library uses 0.
 
+## Sona Linux and NixOS
+
+WinSpeech speaks on [Sona Linux](https://www.sonalinux.com) and NixOS (64-bit PCs) through Speech Dispatcher, so Linda, Orca and Fenrir can use it.
+
+1. From the release named "Sona Linux and NixOS" on the [releases page](https://github.com/joshknnd1982/winspeech-c89/releases), download `winspeech-speechd-1.0.0-x86_64-linux.nix-closure.xz` and `winspeech-speechd-1.0.0-x86_64-linux.store-path.txt`.
+2. In a terminal, in the folder with both files:
+
+   ```sh
+   xz -dc winspeech-speechd-1.0.0-x86_64-linux.nix-closure.xz | sudo nix-store --import
+   nix profile add $(cat winspeech-speechd-1.0.0-x86_64-linux.store-path.txt)
+   winspeech-voice-setup
+   ```
+
+3. Choose the voice in Sona Manager, Speech, or try it: `spd-say -o winspeech hello`
+
+`winspeech-voice-setup --remove` takes the voice out again.
+
+To build it yourself instead, in this folder: `nix-build -E 'with import <nixpkgs> { config.allowUnfree = true; }; callPackage ./package.nix { }'`
+
 ## Data and licensing
 
 `tools/gendata.py` regenerates `src/wsp_data.[ch]` and `src/wsp_dNN.c` from `WSPLIB20.DLL`,
