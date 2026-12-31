@@ -30,9 +30,11 @@ pulseaudio --daemonize=no --exit-idle-time=-1 --log-target=stderr -n -L "module-
   -L module-native-protocol-unix > "$work/pulse.log" 2>&1 &
 pulse=$!
 i=0; until timeout 5 pactl set-default-sink test 2>/dev/null; do i=$((i + 1)); [ $i -lt 25 ] || trouble "no sound server"; sleep 0.2; done
+# Sona Linux, like nixpkgs, sends the sound through libao
+echo "default_driver=pulse" > "$HOME/.libao"
 cat > "$HOME/.config/speech-dispatcher/speechd.conf" <<END
 LogLevel 5
-AudioOutputMethod "pulse"
+AudioOutputMethod "libao"
 AddModule "$name" "$bin" "$conf"
 DefaultModule $name
 END
